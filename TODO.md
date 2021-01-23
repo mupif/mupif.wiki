@@ -16,5 +16,3 @@
 # Conceptual
 * ? hide implementation details by exposing classes as e.g. `mupif.Model` rather than `mupif.model.Model` (for uses outside of MuPIF)
 * don't pass around nameserver host:port, use broadcast lookup; the `Proxy` object cannot be used accross threads now (see [[Pyro5]])
-
-* ?
