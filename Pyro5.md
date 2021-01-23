@@ -43,9 +43,13 @@ Reports this error and hangs:
 Cannot remove application 1@Mupif.JobManager@Example from nameServer <Pyro5.client.Proxy at 0x7fca05ba93a0; connected IPv4; for PYRO:Pyro.NameServer@127.0.0.1:9090; owner 140505657153344>
 the calling thread is not the owner of this proxy, create a new proxy in this thread or transfer ownership.
 ```
-This is related to [What has been changed since Pyro4](https://pyro5.readthedocs.io/en/latest/intro.html?highlight=thread#what-has-been-changed-since-pyro4):
+
+
+* This is related to [What has been changed since Pyro4](https://pyro5.readthedocs.io/en/latest/intro.html?highlight=thread#what-has-been-changed-since-pyro4):
 
 > * proxy doesn’t have a thread lock anymore and no can longer be shared across different threads. A single thread is the sole “owner” of a proxy. Another thread can use proxy._pyroClaimOwnership to take over.
+
+* There is a discussion about multiple threads here: https://github.com/irmen/Pyro5/issues/4
 
 ## Examples 7 & 8
 These examples fail  when transferring files; the error message is somewhat mysterious:
