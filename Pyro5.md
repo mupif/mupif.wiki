@@ -55,6 +55,9 @@ the calling thread is not the owner of this proxy, create a new proxy in this th
 * There is a discussion about multiple threads here: https://github.com/irmen/Pyro5/issues/4
 
 ## Examples 7 & 8
+
+* **This is explained** in [Pyro5: Binary data transfer / file transfer](https://pyro5.readthedocs.io/en/stable/tipstricks.html#binary-data-transfer-file-transfer) and only appears when using `serpent` as serializer.
+
 These examples fail  when transferring files; the error message is somewhat mysterious:
 
 ```
