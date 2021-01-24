@@ -38,6 +38,9 @@ It is expected that real-life setups will proceed along these lines:
 Nose tests are passing, there are some issues with examples (which mostly work):
 
 ## Example 4
+
+**This was fixed** in [a760058](https://github.com/mupif/mupif/commit/a760058308cc2e5f006f9a07cc059ac42af24c47); the same thing can still happen in many different places to be discovered, though.
+
 Reports this error and hangs:
 ```
 Cannot remove application 1@Mupif.JobManager@Example from nameServer <Pyro5.client.Proxy at 0x7fca05ba93a0; connected IPv4; for PYRO:Pyro.NameServer@127.0.0.1:9090; owner 140505657153344>
