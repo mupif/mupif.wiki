@@ -56,42 +56,7 @@ the calling thread is not the owner of this proxy, create a new proxy in this th
 
 ## Examples 7 & 8
 
-* **This is explained** in [Pyro5: Binary data transfer / file transfer](https://pyro5.readthedocs.io/en/stable/tipstricks.html#binary-data-transfer-file-transfer) and only appears when using `serpent` as serializer.
+* **This was explained** in [Pyro5: Binary data transfer / file transfer](https://pyro5.readthedocs.io/en/stable/tipstricks.html#binary-data-transfer-file-transfer) and only appears when using `serpent` as serializer.
 
-These examples fail  when transferring files; the error message is somewhat mysterious:
+* There is still another problem as all usable serializers (serpent, msgpack, marshal) are failing with "unmarshallable object" or "circular object detected", "recursion limit exceeded" and such. It is not clear what the exact cause of this is — are we serializing some recursive object structure?
 
-```
-2021-01-21 22:11:59 INFO:pyroutil.py:722 Uploading inputT.in
-2021-01-21 22:11:59 INFO:pyroutil.py:726 Setting compression flag on
-Traceback (most recent call last):
-  File "Example07.py", line 212, in <module>
-    demo.initialize(targetTime=PQ.PhysicalQuantity(1., 's'), metaData=md)
-  File "Example07.py", line 132, in initialize
-    pyroutil.uploadPyroFile("inputT.in", pf)
-  File "../../../mupif/pyroutil.py", line 729, in uploadPyroFile
-    pyroFile.setChunk(data)  # this is where the data are sent over net via Pyro
-  File "/home/eudoxos/.local/lib/python3.8/site-packages/Pyro5/client.py", line 476, in __call__
-    return self.__send(self.__name, args, kwargs)
-  File "/home/eudoxos/.local/lib/python3.8/site-packages/Pyro5/client.py", line 243, in _pyroInvoke
-    raise data  # if you see this in your traceback, you should probably inspect the remote traceback as well
-TypeError: a bytes-like object is required, not 'dict'
-Exception ignored in: <function RemoteModel.__del__ at 0x7f670685b430>
-Traceback (most recent call last):
-  File "../../../mupif/model.py", line 581, in __del__
-  File "../../../mupif/model.py", line 555, in terminate
-  File "/home/eudoxos/.local/lib/python3.8/site-packages/Pyro5/client.py", line 476, in __call__
-  File "/home/eudoxos/.local/lib/python3.8/site-packages/Pyro5/client.py", line 219, in _pyroInvoke
-  File "/home/eudoxos/.local/lib/python3.8/site-packages/Pyro5/socketutil.py", line 432, in send
-  File "/home/eudoxos/.local/lib/python3.8/site-packages/Pyro5/socketutil.py", line 187, in send_data
-Pyro5.errors.ConnectionClosedError: sending: connection lost: Underlying socket connection gone (_ssl.c:2396)
-Exception ignored in: <function RemoteModel.__del__ at 0x7f670685b430>
-Traceback (most recent call last):
-  File "../../../mupif/model.py", line 581, in __del__
-  File "../../../mupif/model.py", line 555, in terminate
-  File "/home/eudoxos/.local/lib/python3.8/site-packages/Pyro5/client.py", line 476, in __call__
-  File "/home/eudoxos/.local/lib/python3.8/site-packages/Pyro5/client.py", line 219, in _pyroInvoke
-  File "/home/eudoxos/.local/lib/python3.8/site-packages/Pyro5/socketutil.py", line 432, in send
-  File "/home/eudoxos/.local/lib/python3.8/site-packages/Pyro5/socketutil.py", line 187, in send_data
-Pyro5.errors.ConnectionClosedError: sending: connection lost: Underlying socket connection gone (_ssl.c:2396)
-```
-After a cursory look, the sending side `data` is really `bytes` (?); does it get sent as `dict` over the wire for some reason?! It is not clear (to me) which error is reported by what side of the channel.
