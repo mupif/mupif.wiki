@@ -8,6 +8,14 @@ The workaround with locally-defining the `pickle` protocol for Pyro5 somehow did
 * The serialization protocol is `serpent` by default, but this can be changed; Pyro5 framework should take care of the other formats, once the types will have been registered.
 * See [https://github.com/irmen/Pyro5/tree/master/examples/custom-serialization](custom-serialization example) in Pyro5.
 
+## Serializer issues
+* **serpent** cannot transfer *bytearray* data directly (it sends them as `{'encoding':'base64','data':'...'}`, thus it must be handled specially in `PyroFile.setChunk` and `Dumpable.from_dict` when using `Dumpable.pickleInside`.
+* **msgpack** is *fast* but reduces tuples to lists, thus breaking some dynamic typechecks (such as `Field.evaluate` which checks whether positions are a list; when passing single position as `(x,y,z)`, this is received as `[x,y,z]` and evaluation in 1D-positions fail); https://github.com/irmen/Pyro5/issues/37
+* **marshal** cannot serialize some types (though not clear which ones at the moment)
+
+*msgpack* would be the best performance-wise but confounds list/tuple;
+*serpent* is probably slow transferring binary data (which means every `Dumpable.pickleInside` gets base64-encoded before network transfer).
+
 ## TODO
 * Classes should be able to defined a special method (e.g. `dumpPost`) which will be called on a freshly deserialized instance; this is needed for recursive structured, e.g. when `Mesh` needs to traverse its own `Cells` and sets their own `mesh` attribute.
 * There should be some serious regression test suite checking that classes are serialized/deserialized correctly. While `pickle` was dumping the entire instance data automatically, now only the attributes mentioned in `dumpAttrs` are processed. Forgetting some of the might lead to hard-to-debug errors.
@@ -58,5 +66,5 @@ the calling thread is not the owner of this proxy, create a new proxy in this th
 
 * **This was explained** in [Pyro5: Binary data transfer / file transfer](https://pyro5.readthedocs.io/en/stable/tipstricks.html#binary-data-transfer-file-transfer) and only appears when using `serpent` as serializer.
 
-* There is still another problem as all usable serializers (serpent, msgpack, marshal) are failing with "unmarshallable object" or "circular object detected", "recursion limit exceeded" and such. It is not clear what the exact cause of this is — are we serializing some recursive object structure?
+* **DONE:** all usable serializers (serpent, msgpack, marshal) are failing with "circular object detected", "recursion limit exceeded" and such. The cause was in Field, containing Cells, containing Field itself. This is now handled by Field serialization and postDump-hook which reconstructs Cell.mesh reference.
 
