@@ -12,6 +12,7 @@
 * fix [two introductions](https://mupif.readthedocs.io/en/latest/intro.html) and [two acknowledgements](https://mupif.readthedocs.io/en/latest/acknowledgement.html) in the docs; add Musicode to the acknowledgements.
 * remove enum34 (not needed since Python3.4)
 * specify minimum Python version ­— e.g. **3.8** (see [table of Python versions](https://en.wikipedia.org/wiki/History_of_Python#Table_of_versions) for support dates)
+* add type annotations to functions; use dataclasses.dataclass as much as possible
 
 # Conceptual
 * ? hide implementation details by exposing classes as e.g. `mupif.Model` rather than `mupif.model.Model` (for uses outside of MuPIF)
