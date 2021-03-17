@@ -22,6 +22,8 @@ Both server and clients must install wireguard itself. Check that both have IP(v
   [#] iptables -A FORWARD -i wg-mupif -j ACCEPT; iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
   ```
 
+* check UDP connectivity from outside with `nc -z -v -u endpoint-address endpoint-port`
+
 # Client
 * copy peer config to `/etc/wireguard/wg-mupif1.conf'
 * run `wg-quick up wg-mupif1`
