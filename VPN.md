@@ -1,3 +1,7 @@
+See [tools/vpn/wireguard](https://github.com/mupif/mupif/tree/dev/tools/vpn/wireguard) for a complete runnable example.
+
+# Notes
+
 Use https://www.wireguardconfig.com/ to generate config (with sufficient number of peers):
 
 * Endpoint is where the clients connect to (public IP : port)
@@ -11,7 +15,7 @@ Both server and clients must install wireguard itself. Check that both have IP(v
 
 * On Debian/Ubuntu, `apt-get install wireguard` (on Raspbian, install from debian unstable, see https://wireguard.how/server/raspbian/ — must also install linux-headers so that wireguard module is built)
 
-# Server
+## Server
 * copy server config to `/etc/wireguard/wg-mupif.conf` (the name is not important, the network interface will be called the same)
 * run `wg-quick up wg-mupif`:
   ```
@@ -24,7 +28,7 @@ Both server and clients must install wireguard itself. Check that both have IP(v
 
 * check UDP connectivity from outside with `nc -z -v -u endpoint-address endpoint-port`
 
-# Client
+## Client
 * copy peer config to `/etc/wireguard/wg-mupif1.conf'
 * run `wg-quick up wg-mupif1`
    ```
