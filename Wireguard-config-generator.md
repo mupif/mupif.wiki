@@ -7,10 +7,14 @@ Cons:
 * uses an idiosyncratic configuration where each option is a separate file
 * generates IPv6 addresses in the VPN, when the hub supports that (useless, but perhaps also harmless); this can be worked around by redefining  `check_if_ipv6_is_enabled(){ return 1 }` inside the script.
 
-How to use it:
+One could write a cleaner script in Python with a single config file in a few hours, following the internals of easy-wg-quick.
+
+How to use easy-wg-config:
 
 ```bash
-# get it
+###
+### get it
+###
 wget https://raw.githubusercontent.com/burghardt/easy-wg-quick/master/easy-wg-quick
 chmod +x easy-wg-quick
 ###
@@ -33,11 +37,11 @@ echo none > fwtype.txt
 # don't fiddle with ipv4 forwarding on/off on the hub
 echo none > sysctltype.txt
 ###
-### generate config for the hub and the first client
+### generate config
 ###
 # this will generate keys, create wghub.conf (for the endpoint) and wgclient_ctu01.conf (for the client)
 ./easy-wg-quick ctu01
-# this will update wghub.conf and create wgclient_ctu02.conf
+# this will append ctu02 to wghub.conf and create wgclient_ctu02.conf
 ./easy-wg-quick ctu02
 # and so on
 ```
