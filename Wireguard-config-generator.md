@@ -55,7 +55,7 @@ Our generator need python 3.8; create new conda environment [here](https://stack
 $ conda create -n musicode python=3.8.1
 $ conda activate musicode
 ```
-Run wireguard (use `modprobe wireguard` to check that the module is compiled correctly from DKMS — no message is OK); run `apt install linux-headers-$(uname -a)` to make sure current headers are installed:
+Run wireguard (use `modprobe wireguard` to check that the module is compiled correctly from DKMS — no message is OK); run `apt install linux-headers-$(uname -r)` to make sure current headers are installed:
 
 ```bash
 systemctl enable wg-quick@musicode.service
