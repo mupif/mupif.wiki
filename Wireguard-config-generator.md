@@ -48,4 +48,6 @@ echo none > sysctltype.txt
 
 # Debian buster (10)
 
-Add debian-backports and pin it; thorough instructions [here](https://wireguard.how/server/debian/)
+Add debian-backports and pin it; thorough instructions [here](https://wireguard.how/server/debian/).
+
+Our generator need python 3.8; create new conda environment [here](https://stackoverflow.com/a/52035787/761090)
