@@ -53,4 +53,11 @@ Add debian-backports and pin it; thorough instructions [here](https://wireguard.
 Our generator need python 3.8; create new conda environment [here](https://stackoverflow.com/a/52035787/761090)
 ```bash
 $ conda create -n musicode python=3.8.1
+$ conda activate musicode
+```
+Run wireguard (use `modprobe wireguard` to check that the module is compiled correctly from DKMS — no message is OK):
+
+```bash
+systemctl enable wg-quick@musicode.service
+systemctl start wg-quick@musicode.service
 ```
